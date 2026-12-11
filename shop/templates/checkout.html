@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - MyShop{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <div class="container">
+
+        <p class="eyebrow">
+            MYSHOP CHECKOUT
+        </p>
+
+        <h1>
+            Checkout
+        </h1>
+
+        <p>
+            Complete your order securely.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <div class="container">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="checkout-layout">
+
+
+                <!-- LEFT SIDE -->
+
+                <div class="checkout-left">
+
+
+                    <!-- CUSTOMER INFORMATION -->
+
+                    <div class="checkout-card">
+
+                        <h2>
+                            1. Contact Information
+                        </h2>
+
+                        <div class="form-group">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            {{ form.full_name }}
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Email
+                                </label>
+
+                                {{ form.email }}
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    Phone Number
+                                </label>
+
+                                {{ form.phone }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DELIVERY ADDRESS -->
+
+                    <div class="checkout-card">
+
+                        <h2>
+                            2. Delivery Address
+                        </h2>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Address
+                            </label>
+
+                            {{ form.address }}
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label>
+                                    City
+                                </label>
+
+                                {{ form.city }}
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    State
+                                </label>
+
+                                {{ form.state }}
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label>
+                                    PIN Code
+                                </label>
+
+                                {{ form.pincode }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PAYMENT -->
+
+                    <div class="checkout-card">
+
+                        <h2>
+                            3. Payment Method
+                        </h2>
+
+
+                        <div class="payment-options">
+
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="COD"
+                                    checked
+                                >
+
+                                <div>
+
+                                    <strong>
+                                        💵 Cash on Delivery
+                                    </strong>
+
+                                    <p>
+                                        Pay when your order arrives.
+                                    </p>
+
+                                </div>
+
+                            </label>
+
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="UPI"
+                                >
+
+                                <div>
+
+                                    <strong>
+                                        📱 UPI
+                                    </strong>
+
+                                    <p>
+                                        Pay using Google Pay,
+                                        PhonePe or Paytm.
+                                    </p>
+
+                                </div>
+
+                            </label>
+
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="CARD"
+                                >
+
+                                <div>
+
+                                    <strong>
+                                        💳 Credit / Debit Card
+                                    </strong>
+
+                                    <p>
+                                        Secure card payment.
+                                    </p>
+
+                                </div>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ERRORS -->
+
+                    {% if form.errors %}
+
+                    <div class="form-errors">
+
+                        Please correct the highlighted fields.
+
+                        {{ form.errors }}
+
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+
+                <aside class="checkout-summary">
+
+                    <h2>
+                        Order Summary
+                    </h2>
+
+
+                    {% for item in cart_items %}
+
+                    <div class="checkout-product">
+
+                        <div class="checkout-product-image">
+
+                            {% if item.product.image_url %}
+
+                            <img
+                                src="{{ item.product.image_url }}"
+                                alt="{{ item.product.name }}"
+                            >
+
+                            {% else %}
+
+                            🛍️
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="checkout-product-info">
+
+                            <strong>
+                                {{ item.product.name }}
+                            </strong>
+
+                            <p>
+                                Qty: {{ item.quantity }}
+                            </p>
+
+                        </div>
+
+
+                        <strong>
+                            ₹{{ item.subtotal }}
+                        </strong>
+
+                    </div>
+
+                    {% endfor %}
+
+
+                    <hr>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            Subtotal
+                        </span>
+
+                        <strong>
+                            ₹{{ subtotal }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            Delivery
+                        </span>
+
+                        <strong>
+
+                            {% if shipping == 0 %}
+
+                            FREE
+
+                            {% else %}
+
+                            ₹{{ shipping }}
+
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-line">
+
+                        <span>
+                            Discount
+                        </span>
+
+                        <strong>
+                            - ₹{{ discount }}
+                        </strong>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <div class="checkout-total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+                            ₹{{ total }}
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn checkout-button">
+
+                        🔒 Place Order
+
+                    </button>
+
+
+                    <p class="secure-text">
+
+                        🔒 Your information is secure.
+
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

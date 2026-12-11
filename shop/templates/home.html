@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block title %}MyShop - Online Shopping{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <div>
+
+            <p class="hero-small">
+                WELCOME TO MYSHOP
+            </p>
+
+            <h1>
+                Everything You Need.
+                <br>
+                All In One Place.
+            </h1>
+
+            <p>
+                Discover the latest products at amazing prices.
+            </p>
+
+            <a href="{% url 'products' %}"
+               class="btn">
+
+                Shop Now →
+
+            </a>
+
+        </div>
+
+        <div class="hero-icon">
+            🛍️
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="container feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">🚚</div>
+            <div>
+                <h3>Fast Delivery</h3>
+                <p>Quick and reliable delivery</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔒</div>
+            <div>
+                <h3>Secure Payment</h3>
+                <p>100% secure checkout</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">↩️</div>
+            <div>
+                <h3>Easy Returns</h3>
+                <p>7-day easy return policy</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⭐</div>
+            <div>
+                <h3>Quality Products</h3>
+                <p>Trusted products</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="eyebrow">
+                    SHOP BY CATEGORY
+                </p>
+
+                <h2>
+                    Explore Categories
+                </h2>
+            </div>
+
+            <a href="{% url 'products' %}">
+                View All →
+            </a>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+
+            <a href="{% url 'products' %}?category={{ category }}"
+               class="category-card">
+
+                <div class="category-icon">
+                    🛍️
+                </div>
+
+                <h3>
+                    {{ category }}
+                </h3>
+
+                <p>
+                    Shop Now →
+                </p>
+
+            </a>
+
+            {% empty %}
+
+            <p>
+                No categories available.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section light">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    FEATURED
+                </p>
+
+                <h2>
+                    Featured Products
+                </h2>
+
+            </div>
+
+            <a href="{% url 'products' %}">
+                View All →
+            </a>
+
+        </div>
+
+
+        <div class="product-grid">
+
+            {% for product in featured_products %}
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    {% if product.image_url %}
+
+                    <img src="{{ product.image_url }}"
+                         alt="{{ product.name }}">
+
+                    {% else %}
+
+                    <span>🛍️</span>
+
+                    {% endif %}
+
+                    {% if product.discount > 0 %}
+
+                    <span class="sale-badge">
+                        -{{ product.discount }}%
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="product-info">
+
+                    <p class="category">
+                        {{ product.category }}
+                    </p>
+
+                    <h3>
+                        <a href="{% url 'product_detail' product.id %}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    <div class="rating">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+
+                    <div class="price">
+
+                        ₹{{ product.sale_price }}
+
+                        {% if product.discount > 0 %}
+
+                        <del>
+                            ₹{{ product.price }}
+                        </del>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% if product.stock > 0 %}
+                    <form method="post" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn full">Add to Cart</button>
+                    </form>
+                    {% else %}
+                    <button type="button" class="btn full" disabled>Out of Stock</button>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p>
+                No featured products yet.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="promo">
+
+    <div class="container">
+
+        <p>
+            LIMITED TIME OFFER
+        </p>
+
+        <h2>
+            Get the Best Deals Today
+        </h2>
+
+        <a href="{% url 'products' %}"
+           class="btn white">
+
+            Start Shopping
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    NEW ARRIVALS
+                </p>
+
+                <h2>
+                    Latest Products
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="product-grid">
+
+            {% for product in latest_products %}
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    {% if product.image_url %}
+
+                    <img src="{{ product.image_url }}"
+                         alt="{{ product.name }}">
+
+                    {% else %}
+
+                    <span>🛍️</span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="product-info">
+
+                    <p class="category">
+                        {{ product.category }}
+                    </p>
+
+                    <h3>
+                        <a href="{% url 'product_detail' product.id %}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    <div class="price">
+                        ₹{{ product.sale_price }}
+                    </div>
+
+                    {% if product.stock > 0 %}
+                    <form method="post" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn full">Add to Cart</button>
+                    </form>
+                    {% else %}
+                    <button type="button" class="btn full" disabled>Out of Stock</button>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Register - MyShop{% endblock %}
+
+{% block content %}
+
+<section class="auth">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">
+            👤
+        </div>
+
+        <h1>Create Account</h1>
+
+        <p>
+            Join MyShop and start shopping today.
+        </p>
+
+
+        <form method="post" class="form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit"
+                    class="btn btn-primary full">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p class="auth-footer">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

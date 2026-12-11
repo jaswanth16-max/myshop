@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders - MyShop{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <span class="small-title">MYSHOP</span>
+
+    <h1>My Orders</h1>
+
+    <p>Track your recent purchases.</p>
+
+</section>
+
+
+<section class="orders">
+
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <div class="order-top">
+
+            <div>
+
+                <span class="order-number">
+                    Order #{{ order.id }}
+                </span>
+
+                <p>
+                    {{ order.created_at|date:"d M Y, h:i A" }}
+                </p>
+
+            </div>
+
+            <span class="status">
+                {{ order.status }}
+            </span>
+
+        </div>
+
+
+        <div class="order-info">
+
+            <div>
+
+                <span>Total</span>
+
+                <strong>
+                    ₹{{ order.total }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>Delivery To</span>
+
+                <strong>
+                    {{ order.full_name }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-cart">
+
+        <div>📦</div>
+
+        <h2>No orders yet</h2>
+
+        <p>
+            Your orders will appear here.
+        </p>
+
+        <a href="{% url 'products' %}"
+           class="btn btn-primary">
+            Start Shopping
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

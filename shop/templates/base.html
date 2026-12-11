@@ -1,0 +1,196 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MyShop - Online Shopping{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <!-- Logo -->
+            <a href="{% url 'home' %}" class="logo">
+                My<span>Shop</span>
+            </a>
+
+            <!-- Search Bar -->
+            <form method="GET"
+                  action="{% url 'products' %}"
+                  class="search-box">
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search products..."
+                    value="{{ request.GET.q|default:'' }}"
+                    aria-label="Search products"
+                >
+
+                <button type="submit" aria-label="Search">
+                    🔍
+                </button>
+            </form>
+
+            <!-- Mobile Menu Button -->
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <!-- Navigation Links -->
+        
+<nav class="nav-links" id="navLinks">
+
+    <a href="{% url 'home' %}">Home</a>
+
+    <a href="{% url 'products' %}">Shop</a>
+
+    <a href="{% url 'wishlist' %}">❤️ Wishlist</a>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'orders' %}">My Orders</a>
+
+        <a href="{% url 'account' %}">My Account</a>
+
+        <form method="POST"
+              action="{% url 'logout' %}"
+              class="logout-form">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">Login</a>
+
+        <a href="{% url 'register' %}">Register</a>
+
+    {% endif %}
+
+    <a href="{% url 'cart' %}" class="cart-link">
+        🛒 Cart
+    </a>
+
+</nav>
+        </div>
+    </header>
+
+    <!-- Django Messages -->
+    {% if messages %}
+        <div class="messages container" role="status">
+
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+        </div>
+    {% endif %}
+
+    <!-- Main Page Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <!-- About -->
+            <div class="footer-column">
+                <h2>MyShop</h2>
+
+                <p>
+                    Your trusted online shopping destination.
+                    Discover quality products at great prices.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+
+                <a href="{% url 'home' %}">Home</a>
+
+                <a href="{% url 'products' %}">Shop Products</a>
+
+                <a href="{% url 'cart' %}">Shopping Cart</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'account' %}">My Account</a>
+                    <a href="{% url 'orders' %}">My Orders</a>
+                    <a href="{% url 'wishlist' %}">My Wishlist</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Create Account</a>
+                {% endif %}
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+
+                <p>Help Center</p>
+                <p>Shipping Information</p>
+                <p>Returns and Refunds</p>
+                <p>Contact Us</p>
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="copyright">
+            <p>
+                &copy; 2026 MyShop. All rights reserved.
+            </p>
+        </div>
+
+    </footer>
+
+    <!-- Mobile Navigation JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener("click", function () {
+                    const isOpen = navLinks.classList.toggle("active");
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                    menuToggle.textContent = isOpen ? "✕" : "☰";
+                });
+            }
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-container">
+    <h1>My Account</h1>
+    <p>Welcome back, {{ request.user.username }}!</p>
+
+    <div class="account-grid">
+        <article class="account-card">
+            <h2>Account details</h2>
+            <p><strong>Username:</strong> {{ request.user.username }}</p>
+            <p><strong>Email:</strong> {{ request.user.email|default:"Not provided" }}</p>
+        </article>
+
+        <article class="account-card">
+            <h2>Saved addresses</h2>
+            {% for address in addresses %}
+                <div class="saved-address">
+                    <strong>{{ address.full_name }}</strong>
+                    <p>{{ address.address }}</p>
+                    <p>{{ address.city }}, {{ address.state }} - {{ address.pincode }}</p>
+                    <p>{{ address.phone }}</p>
+                    {% if address.is_default %}
+                        <span>Default address</span>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p>You haven't saved any addresses yet.</p>
+            {% endfor %}
+        </article>
+    </div>
+
+    <h2>Recent orders</h2>
+    {% for order in recent_orders %}
+        <article class="account-card">
+            <p><strong>Order #{{ order.id }}</strong></p>
+            <p>Total: ₹{{ order.total }}</p>
+            <p>Status: {{ order.status }}</p>
+            <p>Placed: {{ order.created_at|date:"d M Y" }}</p>
+        </article>
+    {% empty %}
+        <p>You haven't placed any orders yet.</p>
+    {% endfor %}
+
+    <p><a href="{% url 'orders' %}">View all orders</a></p>
+    <p><a href="{% url 'wishlist' %}">View my wishlist</a></p>
+</section>
+{% endblock %}

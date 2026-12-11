@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}My Wishlist | MyShop{% endblock %}
+
+{% block content %}
+
+<section class="page-container wishlist-page">
+
+    <!-- Wishlist Heading -->
+    <div class="wishlist-header">
+        <div>
+            <h1>My Wishlist ❤️</h1>
+            <p>Save your favorite products and find them easily later.</p>
+        </div>
+
+        <a href="{% url 'products' %}" class="continue-shopping">
+            + Explore Products
+        </a>
+    </div>
+
+    <!-- Wishlist Products -->
+    <div class="product-grid">
+
+        {% for item in wishlist_items %}
+
+            <article class="product-card wishlist-card">
+
+                <!-- Product Image -->
+                <a
+                    href="{% url 'product_detail' item.product.id %}"
+                    class="wishlist-image-link"
+                >
+                    {% if item.product.image_url %}
+                        <img
+                            src="{{ item.product.image_url }}"
+                            alt="{{ item.product.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="no-product-image">
+                            <span>📦</span>
+                            <p>No image available</p>
+                        </div>
+                    {% endif %}
+                </a>
+
+                <!-- Product Information -->
+                <div class="wishlist-details">
+
+                    <h3>
+                        <a href="{% url 'product_detail' item.product.id %}">
+                            {{ item.product.name }}
+                        </a>
+                    </h3>
+
+                    {% if item.product.brand %}
+                        <p class="wishlist-brand">
+                            {{ item.product.brand }}
+                        </p>
+                    {% endif %}
+
+                    <p class="wishlist-category">
+                        {{ item.product.category }}
+                    </p>
+
+                    <div class="wishlist-price">
+                        <span class="sale-price">
+                            ₹{{ item.product.sale_price|floatformat:2 }}
+                        </span>
+
+                        {% if item.product.discount > 0 %}
+                            <span class="original-price">
+                                ₹{{ item.product.price|floatformat:2 }}
+                            </span>
+
+                            <span class="discount-label">
+                                {{ item.product.discount }}% OFF
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Stock Status -->
+                    {% if item.product.stock > 0 %}
+                        <p class="stock-available">
+                            ✓ In Stock
+                        </p>
+                    {% else %}
+                        <p class="stock-unavailable">
+                            Currently Out of Stock
+                        </p>
+                    {% endif %}
+
+                    <!-- Action Buttons -->
+                    <div class="wishlist-actions">
+
+                        <a
+                            href="{% url 'product_detail' item.product.id %}"
+                            class="view-product-btn"
+                        >
+                            View Product
+                        </a>
+
+                        <form
+                            method="post"
+                            action="{% url 'wishlist_toggle' item.product.id %}"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="remove-wishlist-btn"
+                                aria-label="Remove {{ item.product.name }} from wishlist"
+                            >
+                                ♥ Remove
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <!-- Empty Wishlist -->
+            <div class="empty-wishlist">
+
+                <div class="empty-wishlist-icon">♡</div>
+
+                <h2>Your wishlist is empty</h2>
+
+                <p>
+                    You haven't saved any favorite products yet.
+                    Explore our shop and add products you love!
+                </p>
+
+                <a href="{% url 'products' %}" class="continue-shopping">
+                    Start Shopping
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
