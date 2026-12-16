@@ -23,11 +23,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-j*w^iz&ar&83@d1^maq@ss#q%bl-p%mj%1jl_s*$sh9b4ww_*$'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+import os
 
-ALLOWED_HOSTS = []
+DEBUG = False
 
+ALLOWED_HOSTS = [
+    ".vercel.app",
+    "localhost",
+    "127.0.0.1",
+]
 
+SECRET_KEY = os.environ.get("SECRET_KEY", "temporary-development-key")
 # Application definition
 
 INSTALLED_APPS = [
